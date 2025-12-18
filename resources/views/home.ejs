@@ -1,0 +1,121 @@
+<!-- Main Section -->
+<section class="hero">
+    <div class="container mx-auto flex items-center justify-between py-4">
+        <div class="w-1/2">
+            <h6 class="text-sl md:text-lg"><em>Are You Hungrry?</em></h6>
+            <h1 class="text-3xl md:text-6xl font-bold">Don't Wait !</h1>
+        </div>
+        <div class="w-1/2">
+            <img src="/image/pizzaHero.png" alt="This is the Pizza image">
+        </div>
+    </div>
+</section>
+
+<!-- Mobile App Section -->
+<section class="mobile-app bg-gray-100 py-8 md:py-12">
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between px-4">
+        <div class="w-full md:w-1/2 mb-4 md:mb-0 text-center md:text-left">
+            <h2 class="text-2xl md:text-4xl font-bold mb-4">Download Our Mobile App</h2>
+            <p class="text-gray-600 mb-6">Order your favorite pizza on the go with our easy-to-use mobile app. Available
+                on Android.</p>
+            <div class="flex justify-center md:justify-start">
+                <a href="#">
+                    <img src="/image/google-play-badge.png" alt="Download the app"
+                        class="h-16 md:h-32 w-40 md:w-72 transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110">
+                </a>
+            </div>
+        </div>
+        <div class="w-full md:w-56 text-center md:text-right">
+            <img src="/image/mobile.png" alt="Pizza app on a mobile phone"
+                class="mx-auto md:mx-0 w-4/5 md:w-60 rotate-12  transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-105">
+        </div>
+    </div>
+</section>
+
+`
+
+<!-- Order Section -->
+<section class="menu container mx-auto py-8" id="all-pizza">
+    <h1 class="text-xl font-bold mb-8 text-center">All Pizza</h1>
+    <div class="filter-buttons flex flex-col sm:flex-row justify-center mb-8">
+        <a href="/?size=all"
+            class="filter-button py-2 px-4 bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 sm:mr-2 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            All Pizza</a>
+        <a href="/?size=small"
+            class="filter-button py-2 px-4  bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 sm:mr-2 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            Small</a>
+        <a href="/?size=medium"
+            class="filter-button py-2 px-4 bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 sm:mr-2 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            Medium</a>
+        <a href="/?size=large"
+            class="filter-button py-2 px-4 bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 sm:mr-2 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            Large</a>
+        <a href="/?vegNonveg=Pure-Veg"
+            class="filter-button py-2 px-4 bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 sm:mr-2 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            Vege Pizzas</a>
+        <a href="/?vegNonveg=Non-Veg"
+            class="filter-button py-2 px-4 bg-orange-600 hover:bg-orange-700 hover:shadow-lg focus:bg-orange-700 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-orange-800 active:shadow-lg transition duration-150 ease-in-out text-white font-bold rounded-full mb-2 sm:mb-0 text-center transition duration-300 ease-in-out transform hover:-translate-y-1 hover:scale-110 mr-4">
+            Non-Vegetarian Pizzas</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-12 gap-y-16">
+        <% const pageSize=8; %>
+            <% const pageCount=Math.ceil(pizzas.length / pageSize); %>
+                <% let currentPage=parseInt(page) || 1; %>
+                    <% const startIndex=(currentPage - 1) * pageSize; %>
+                        <% const endIndex=Math.min(startIndex + pageSize, pizzas.length); %>
+                            <% for (let i=startIndex; i < endIndex; i++) { %>
+                                <div class="w-full md:w-64">
+                                    <div class="card">
+                                        <div class="card-front">
+                                            <img class="h-40 mb-4 mx-auto"
+                                                src="/image/pizza_image/<%= pizzas[i].image %>" alt="">
+                                            <% if (pizzas[i].vegNonveg==="Pure-Veg" ) { %>
+                                                <img class="h-8 w-8 mx-auto" src="/image/vege_logo.png" alt=""
+                                                    srcset="">
+                                                <% } else { %>
+                                                    <img class="h-8 w-8 mx-auto" src="/image/nonVege.png" alt=""
+                                                        srcset="">
+                                                    <% } %>
+                                                        <div class="text-center">
+                                                            <h2 class="mb-4 text-lg">
+                                                                <%= pizzas[i].name %>
+                                                            </h2>
+                                                            <h2 />
+                                                            <span class="size py-1 px-4 rounded-full uppercase text-xs">
+                                                                <%= pizzas[i].size %>
+                                                            </span>
+                                                        </div>
+                                        </div>
+                                        <div class="card-back w-full md:w-64">
+                                            <a href="/customer/showPizzaInfo/<%= pizzas[i]._id %>">
+                                                <h2>
+                                                    <%= pizzas[i].name %>
+                                                </h2>
+                                            </a>
+                                            <span>&#8377;<%= pizzas[i].price %></span>
+                                            <div class="flex items-center justify-around mt-6 w-1">
+                                                <button data-pizza="<%= JSON.stringify(pizzas[i]) %>"
+                                                    class="add-to-cart py-0 px-3 rounded-full flex items-center font-bold">
+                                                    <span class="ml-2 mt-2">+</span>
+                                                    <span class="ml-2 mt-2">Add</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% } %>
+    </div>
+
+    <div class="flex justify-center my-8">
+        <% if (currentPage> 1) { %>
+            <a href="?page=<%= currentPage - 1 %>"
+                class="py-2 px-4 bg-gray-200 text-gray-700 font-bold rounded-full mr-2">&larr; Previous</a>
+            <% } %>
+                <% if (currentPage < pageCount) { %>
+                    <a href="?page=<%= currentPage + 1 %>"
+                        class="py-2 px-4 bg-orange-500 btn-primary text-white font-bold rounded-full ml-2">Next
+                        &rarr;</a>
+                    <% } %>
+    </div>
+</section>

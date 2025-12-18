@@ -1,0 +1,34 @@
+<main>
+    <div class="store-list">
+        <div class="heading text-center font-bold">
+            <h2>Our Shops</h2>
+        </div>
+        <% if(maps.length){%>
+            <% maps.forEach((maps)=>{ %>
+                <ul class="list">
+                    <li class="shop-item">
+                        <a href="/#all-pizza" class="text-orange-700">
+                            <%=maps.properties.name%>
+                        </a>
+                        <div>
+                            <p>
+                                <%= maps.properties.address%>
+                            </p>
+                            <p class="map_phone_no text-xs ">
+                                <a href="tel:<%= maps.properties.phone%>">
+                                    <%= maps.properties.phone%>
+                                </a>
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+                <% })%>
+                    <% } else { %>
+                        No any Map Position
+                        <% } %>
+                            <button id="checkDeliveryButton" class="available_button btn-primary"><i
+                                    class="fa-solid fa-location-dot"></i>
+                                Check Availbilty</button>
+    </div>
+    <div id="map"></div>
+</main>

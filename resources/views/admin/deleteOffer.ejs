@@ -1,0 +1,52 @@
+<section class="order light-section">
+    <div class="coantainer mx-auto pt-12">
+        <h1 class="font-bold text-lg mb-4 text-center">Delete Offer</h1>
+        <table class="w-full table-auto bg-white">
+            <thead>
+                <tr>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Pizza Name</th>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Pizza Image</th>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Pizza Price</th>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Pizza Discounted Price</th>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Pizza Size</th>
+                    <th class="px-4 py-2 text-left border-b-2 border-r-2 border-gray-300">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(Offers.length){%>
+                    <% Offers.forEach((Offer)=>{ %>
+                        <tr>
+                            <td class="border px-4 py-2 ">
+                                <%=Offer.name%>
+                            </td>
+                            <td class="border px-4 py-2 ">
+                                <img class="h-40 mb-4 mx-auto" src="/image/pizza_image/<%=Offer.image%>" alt=""
+                                    srcset="">
+                            </td>
+                            <td class="border px-4 py-2 ">
+                                <%=Offer.price%>
+                            </td>
+                            <td class="border px-4 py-2 ">
+                                <%=Offer.discountedValue%>
+                            </td>
+                            <td class="border px-4 py-2 ">
+                                <%=Offer.size%>
+                            </td>
+                            <td class="border px-4 py-2 ">
+                                <button
+                                    class=" btn-primary bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                                    <a href="/admin/deleteOffer/<%=Offer._id%>">Delete</button></a>
+                            </td>
+                        </tr>
+                        <% })%>
+                            <% } else { %>
+
+                                <tr>
+                                    <td class="p-4"><span>Their Is No Any Offer</span></td>
+                                </tr>
+
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+</section>

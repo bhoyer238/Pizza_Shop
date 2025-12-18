@@ -1,0 +1,25 @@
+1.opent two terinals 
+2.in the first Terminal type "yarn run dev"
+3. in secound terminal type " yarn watch"
+
+<<<<<<<<<<<<<<<<<Login Details>>>>>>>>>>>>>>>>>
+1.Admin:-
+            bhoyer238@gmail.com
+    Password:-rohit123
+
+2.User:-
+            User@gmail.com
+    Password:-user123
+
+
+<<<<<<<<<<<<<<<<<Contact Form Responce cheking Link>>>>>>>>>>>>>>>>>
+https://docs.google.com/forms/u/0/
+
+<<<<<<<<<<<<<<<<<Payment response cheking>>>>>>>>>>>>>>>>>
+https://dashboard.stripe.com/test/logs?showIP=false&created[gte]=1676707200&success=false&dashboard=false&direction[0]=self&direction[1]=
+
+
+
+
+
+

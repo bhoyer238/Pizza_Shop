@@ -1,0 +1,46 @@
+<section class="menu container mx-auto py-8">
+    <h1 class="text-xl font-bold mb-8 text-center">Offer On This Pizzas</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-12 gap-y-16">
+        <% pizzas.forEach((pizza)=> { %>
+            <div class="w-full md:w-64">
+                <div class="card">
+                    <div class="card-front">
+                        <img class="h-40 mb-4 mx-auto" src="/image/pizza_image/<%= pizza.image %>" alt="">
+                        <% if (pizza.vegNonveg==="Pure-Veg" ) { %>
+                            <img class="h-8 w-8 mx-auto" src="/image/vege_logo.png" alt="" srcset="">
+                            <% } else { %>
+                                <img class="h-8 w-8 mx-auto" src="/image/nonVege.png" alt="" srcset="">
+                                <% } %>
+                                    <div class="text-center">
+                                        <h2 class="mb-4 text-lg">
+                                            <%= pizza.name %>
+                                        </h2>
+                                        <span class="size py-1 px-4 rounded-full uppercase text-xs">
+                                            <%= pizza.size %>
+                                        </span>
+                                    </div>
+                    </div>
+                    <div class="card-back w-full md:w-64">
+                        <h2>
+                            <%= pizza.name %>
+                        </h2>
+                        <span>Orignal Value:-</span>
+                        <span>&#8377;<s>
+                                <%= pizza.price %>
+                            </s></span>
+                        <span>Discounted Value:-</span>
+                        <span class="text-2xl"><b>&#8377;<%= pizza.discountedValue %></b></span>
+
+                        <div class="flex items-center justify-around mt-6 w-1">
+                            <button data-pizza="<%= JSON.stringify(pizza) %>"
+                                class="add-to-cart py-0 px-3 rounded-full flex items-center font-bold">
+                                <span class="ml-2 mt-2">+</span>
+                                <span class="ml-2 mt-2">Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+    </div>
+</section>

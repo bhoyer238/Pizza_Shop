@@ -1,0 +1,54 @@
+<form class="max-w-md mx-auto" action="/admin/pizza/add" method="POST">
+    <div class="mb-4">
+        <label for="name" class="block text-gray-700 font-bold mb-2">Name of pizza:-</label>
+        <input type="text" id="name" name="name"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+    </div>
+
+    <div class="mb-4">
+        <label for="image" class="block text-gray-700 font-bold mb-2">Image:-</label>
+        <input type="file" id="image" name="image"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+    </div>
+
+    <div class="mb-4">
+        <label for="price" class="block text-gray-700 font-bold mb-2">Price:-</label>
+        <input type="number" id="price" name="price"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+    </div>
+
+    <div class="mb-4">
+        <label for="price" class="block text-gray-700 font-bold mb-2">Description About Pizza:-</label>
+        <textarea
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            name="pizzaInfo" id="pizzaInfo" cols="30" rows="1"></textarea>
+    </div>
+    <div class="mb-4">
+        <label for="vegNonveg" class="block text-gray-700 font-bold mb-2">Veg Or Non-veg:-</label>
+        <select id="vegNonveg" name="vegNonveg"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            <option>--Select--</option>
+            <option value="Pure-Veg">Pure Veg</option>
+            <option value="Non-Veg">Non Veg</option>
+        </select>
+    </div>
+
+    <div class="mb-4">
+        <label for="size" class="block text-gray-700 font-bold mb-2">Size:</label>
+        <select id="size" name="size"
+            class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            <option>--Select--</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+
+    <div class="flex items-center justify-between">
+        <button
+            class="w-full btn-primary bg-orange-500 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            type="submit">
+            Submit
+        </button>
+    </div>
+</form>

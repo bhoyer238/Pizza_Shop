@@ -1,0 +1,553 @@
+@import './variables';
+@import '~noty/src/noty.scss'; 
+@import '~noty/src/themes/mint.scss';
+
+body{
+    font-family: 'lato',sans-serif;
+    -webkit-font-smoothing:antialised;
+    color: $dark;
+    
+}
+
+nav li:last-child a{
+    background: $primary;
+    &:hover{
+        background-color: $primary-hover;
+    }
+}
+
+nav li a{
+    transition: $smooth;
+    &:hover{
+        color: $primary;
+    }
+}
+navbar li a{
+    transition: $smooth;
+    &:hover{
+        color: $primary;
+    }
+}
+navbar li:last-child a{
+    background: $primary;
+    &:hover{
+        background-color: $primary-hover;
+    }
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background-color: #fff;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    transition: top 0.9s ease-in-out;
+  }
+  
+  nav.slide-down {
+      top: 0;   
+    }
+    
+    nav.slide-up {
+      top: -100px;
+  }
+  
+
+
+section.hero{
+    background: $secoundary;
+}
+
+// Hero Section Hover
+.hero:hover {
+    background-color: #ff6900;
+    transition: background-color 3s ease-in-out;
+  }
+  .hero {
+    transition: background-color 2s ease-in-out;
+  }
+  .hero h1,
+  .hero h6 {
+    color: rgb(0, 0, 0);
+    transition: transform 2s ease-in-out,color 2s ease-in-out;
+  }
+  .hero img {
+    transition: transform 2s ease-in-out;
+  }
+  .hero:hover h1,
+  .hero:hover h6 {
+    color: #fff;
+    transform: translateX(100%);
+  }
+  .hero:hover img {
+    transform: translateX(-100%);
+  }
+  
+.size{
+    background: $secoundary;
+}
+
+
+.add-to-cart{
+    border: 2px solid $primary;
+    color: $primary;
+    transition: $smooth;
+    &:hover{
+        background: $primary;
+        border-color: $pure;
+        color: $pure;
+    }    
+}
+
+.btn-primary{
+    background: $primary;
+    color: $primary;
+    transition: $smooth;
+    &:hover{
+        background: $primary-hover;
+    }   
+}
+section.cart{
+    background: $secoundary;
+    .amount{
+        color: $primary;
+    }
+}
+
+section.login{
+    background: $secoundary;
+    min-height: calc(100vh - 86px);
+}
+
+// Style For Scrollebar
+/* width */
+::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 5px grey; 
+    border-radius: 10px;
+  }
+   
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: orange; 
+    border-radius: 10px;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: orange; 
+  }
+
+
+
+// CSS for notification
+.noty_theme__mint{
+    border-radius: 50px !important;
+    padding-left: 8px !important;
+}
+
+a.link{
+    color: $primary;
+}
+
+section.status{
+    background: $secoundary;
+    min-height: calc(100vh - 86px);
+}
+.status-box ul{
+    margin-left: 84px;
+}
+.status-box{
+    padding: 60px 0 0;
+}
+
+.status-box ul li span{
+    position: relative;
+    padding-left: 20px;
+}
+
+// For Dot in single page order
+.status-box ul li span::after{
+    content: ' ';
+    position: absolute;
+    background: $dark;
+    width: 10px;
+    height: 10px;
+    left: -10px;
+    top: 10px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 1px 10px $secoundary;
+}
+
+// Icons in single page order
+.status-box ul li span:before{
+    font: var(--fa-font-solid);
+    font-size: 40px;
+    font-weight: 600;
+    position: absolute;
+    left: -90px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: inherit;  
+}
+.status-box ul li:nth-child(1) span::before{
+    content: '\f46c';
+}
+.status-box ul li:nth-child(2) span::before{
+    content: '\f560';
+}
+.status-box ul li:nth-child(3) span::before{
+     content: '\f818';
+}
+.status-box ul li:nth-child(4) span::before{
+    content: '\f48b';
+}
+.status-box ul li:nth-child(5) span::before{
+    content: '\f118';
+}
+
+// Line
+.status-box ul li{
+    position: relative;
+}
+.status-box ul li::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -6px;
+    width: 2px;
+    height: 100%;
+    background: $dark;
+    margin-top: 10px;
+}
+
+.status-box ul li:nth-child(5) span::after{
+    box-shadow: 0 20px 1px 20px $secoundary;
+}
+
+.status-box ul li.step-completed::before{
+    background: $gray;
+}
+// Dot
+.status-box ul li.step-completed span::after{
+    background: $gray;
+}
+
+// Text
+.status-box ul li.step-completed span{
+    color: $gray;
+}
+
+// For orange 
+.status-box ul li.cureent span{
+    color: $primary;
+}
+.status-box ul li.cureent span::after{
+    background: $primary;
+}
+// For Time
+.status-box ul li small{
+    float: right;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+.StripeElement {
+    box-sizing: border-box;
+    width: 50%;
+    margin-left: auto;
+    height: 40px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background-color: white;
+    box-shadow: 0 1px 3px 0 #e6ebf1;
+    transition: box-shadow 150ms ease;
+  }
+  
+  .StripeElement--focus {
+    box-shadow: 0 1px 3px 0 #cfd7df;
+  }
+  
+  .StripeElement--invalid {
+    border-color: #fa755a;
+  }
+  
+  .StripeElement--webkit-autofill {
+    background-color: #fefde5 !important;
+  }
+
+
+//   Map
+.available_button{
+    color: white;
+    padding: 5px;
+    border-radius: 10px;
+    margin-left: 25%;
+    margin-bottom: 12px;
+}
+main {
+    display: flex;
+}
+#map {
+    height: 100vh;
+    width: 75%;
+}
+.store-list {
+    width: 25%;
+    height: 100vh;
+    overflow: auto;
+    background: whitesmoke;
+}
+.store-list .heading {
+    background: #ff6900;
+    color: #fff;
+}
+.store-list .heading h2 {
+    padding: 1rem;
+}
+.store-list ul.list {
+    padding: 0 1rem;
+    list-style-type: none;
+}
+.store-list .shop-item {
+    margin: 1rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 1rem;
+}
+.store-list li:last-child .shop-item {
+    border: none;
+}
+.store-list .shop-item a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #ff6900;
+    font-weight: 700;
+}
+.store-list .shop-item .map_phone_no a{
+    text-decoration: none;
+    font-size: 15px;
+    color: #404040;
+    font-weight: bold;
+}
+.store-list .shop-item p {
+    font-size: 14px;
+    color: #404040;
+}
+
+// Map styling for mobile device
+@media only screen and (max-width: 767px) {
+    main {
+      flex-direction: column;
+    }
+    #map {
+      height: 50vh;
+      width: 100%;
+    }
+    .store-list {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      padding: 1rem;
+      background: whitesmoke;
+    }
+    .store-list .shop-item {
+      margin: 1rem 0;
+      padding-bottom: 1rem;
+      border-bottom: none;
+    }
+    .store-list li:last-child .shop-item {
+      margin-bottom: 0;
+    }
+    .store-list .shop-item a {
+      font-size: 18px;
+      margin-bottom: 0.5rem;
+    }
+    .store-list .shop-item .map_phone_no a{
+      font-size: 14px;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+
+// Leflete Popup content 
+.leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+}
+.leaflet-popup-content-wrapper .leaflet-popup-content {
+    margin: 0;
+}
+.leaflet-popup-content-wrapper h4 {
+    padding: 16px;
+    background: #ff6804;
+    color: #fff;
+    font-size: 16px;
+}
+.leaflet-popup-content-wrapper p {
+    padding: 0 16px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+.leaflet-popup-content-wrapper .leaflet-popup-content .phone-number {
+    padding: 16px;
+    padding-top: 0;
+}
+.leaflet-popup-content-wrapper .leaflet-popup-content .phone-number a {
+    color: #ff6808;
+    font-size: 14px;
+}
+
+// Leflete Popup content for Mobile
+@media only screen and (max-width: 767px) {
+    .leaflet-popup-content-wrapper h4 {
+      font-size: 14px;
+      padding: 12px;
+    }
+    .leaflet-popup-content-wrapper p {
+      font-size: 12px;
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+    .leaflet-popup-content-wrapper .leaflet-popup-content .phone-number {
+      padding: 12px;
+      padding-top: 0;
+    }
+    .leaflet-popup-content-wrapper .leaflet-popup-content .phone-number a {
+      font-size: 12px;
+    }
+  }
+  
+
+
+// Mobile Friendly
+@media(max-width:1060px){
+    table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .container{
+        max-width: 90%;
+        
+    }
+    .cart_pizza{
+        display: none;
+    }   
+}
+
+@media(max-width:768px){
+    .status-box ul li span:before{
+        font-size: 34px;
+    }
+}
+
+
+// Flipcard Effect
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 64rem; 
+    height: 20rem; 
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+    border: 2px solid rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 8px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;  
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.card-back h2, .card-back span {
+    margin-bottom: 1rem;
+}
+
+// Tabel for Dashboard
+.custom-table {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-collapse: collapse;
+  width:15%; 
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #fff;
+  color: #333;
+  font-size: 1rem;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .custom-table th,
+  .custom-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  }
+  
+  .custom-table th {
+  background-color: #343a40;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  }
+  
+.custom-table  tr:nth-child(even) {
+    background-color: #f8f8f8;
+    margin-left: 5px;
+    
+  }
+  
+  .custom-table  tr:hover {
+    background-color: #e8e8e8;
+  }
+
+
+//   Inpute type File styling 
+  input[type=file]::file-selector-button {
+    margin-right: 20px;
+    border: none;
+    background: $primary;
+    padding: 10px 20px;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease-in-out;
+  }
+  
+  input[type=file]::file-selector-button:hover {
+    background: $primary-hover;
+  }
+  

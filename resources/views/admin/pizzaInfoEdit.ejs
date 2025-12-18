@@ -1,0 +1,61 @@
+<div class="Pizza_info_edit ">
+    <form class="max-w-md mx-auto bo" action="/admin/pizzaInfoEdit/<%=Menudata._id%>" method="POST">
+        <div class="mb-4">
+            <label for="name" class="block text-gray-700 font-bold mb-2">Name:</label>
+            <input type="text" id="name" name="name" value="<%=Menudata.name%>" required
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+
+        <div class="mb-4">
+            <label for="image" class="block text-gray-700 font-bold mb-2">Image:</label>
+            <img class="h-20 mb-4 mx-auto" src="/image/pizza_image/<%=Menudata.image%>" alt="Current Image" srcset="">
+            <input type="file" id="image" name="image" required
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+            <p class="text-red-600 text-xs mt-2">* Upload a new image to replace the current one, do not leave it blank
+                to
+                keep
+                the current image.</p>
+        </div>
+
+        <div class="mb-4">
+            <label for="price" class="block text-gray-700 font-bold mb-2">Price:</label>
+            <input type="number" id="price" name="price" value="<%=Menudata.price%>" required
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+        </div>
+
+        <div class="mb-4">
+            <label for="pizzaInfo" class="block text-gray-700 font-bold mb-2">Description About Pizza:</label>
+            <textarea
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                name="pizzaInfo" id="pizzaInfo" cols="30" rows="3"><%=Menudata.pizzaInfo%></textarea>
+        </div>
+        <div class="mb-4">
+            <label for="vegNonveg" class="block text-gray-700 font-bold mb-2">Veg Or Non-veg:</label>
+            <select id="vegNonveg" name="vegNonveg"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                <option value="Pure-Veg" <% if(Menudata.vegNonveg==='Pure-Veg' ) { %> selected <% } %>>Pure Veg</option>
+                <option value="Non-Veg" <% if(Menudata.vegNonveg==='Non-Veg' ) { %> selected <% } %>>Non Veg</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label for="size" class="block text-gray-700 font-bold mb-2">Size:</label>
+            <select id="size" name="size"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                <option value="Small" <% if(Menudata.size==='small' ) { %> selected <% } %>>Small</option>
+                <option value="Medium" <% if(Menudata.size==='medium' ) { %> selected <% } %>>Medium</option>
+                <option value="Large" <% if(Menudata.size==='large' ) { %> selected <% } %>>Large</option>
+            </select>
+        </div>
+
+
+
+        <div class="flex items-center justify-between">
+            <button
+                class="w-full btn-primary bg-orange-500 hover:bg-orange-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                type="submit">
+                Update
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,94 @@
+<div class="flex flex-col items-center justify-center">
+    <h1 class="mb-3 font-bold text-2xl tracking-wide">All Order Status</h1>
+    <div class="flex flex-wrap justify-center">
+        <div class="border border-sky-500 w-36 h-16 rounded-lg mr-4 mb-4 p-2">
+            <h5 class="card-title text-sm">Total Orders</h5>
+            <p class="card-text text-2xl font-bold">
+                <%=totalOrders%>
+            </p>
+        </div>
+        <div class="border border-sky-500 w-36 h-16 rounded-lg mr-4 mb-4 p-2">
+            <h5 class="card-title text-sm">Complete Orders</h5>
+            <p class="card-text text-2xl font-bold">
+                <%=completedOrders%>
+            </p>
+        </div>
+        <div class="border border-sky-500 w-36 h-16 rounded-lg mr-4 mb-4 p-2">
+            <h5 class="card-title text-sm">Pending Orders</h5>
+            <p class="card-text text-2xl font-bold">
+                <%=pendingOrder%>
+            </p>
+        </div>
+        <!-- <div class="border border-sky-500 w-36 h-16 rounded-lg mr-4 mb-4 p-2">
+            <h5 class="card-title text-sm">All Users</h5>
+            <p class="card-text text-2xl font-bold">
+                <%=allusers%>
+            </p>
+        </div> -->
+        <div class="border border-sky-500 w-36 h-16 rounded-lg mr-4 mb-4 p-2">
+            <h5 class="card-title text-sm">Total Income</h5>
+            <p class="card-text text-2xl font-bold">
+                ₹ <%=totalIncome%>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Month wise order -->
+    <div class="mt-4 mb-12">
+        <h1 class="mb-3 font-bold text-2xl tracking-wide">All Order Month Wise</h1>
+        <table class="table mt-3 custom-table text-center">
+            <thead class="bg-gray-900 text-white">
+                <tr>
+                    <th>Month</th>
+                    <th>Total Orders</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% Object.entries(ordersByMonth).forEach(([month, count])=> { %>
+                    <tr>
+                        <td class="p-2">
+                            <%= month %>
+                        </td>
+                        <td class="p-2">
+                            <%= count %>
+                        </td>
+                    </tr>
+                    <% }); %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- For The chart -->
+    <div class="flex flex-wrap justify-center border-4 min-h-full mb-12 w-96 p-4 rounded-lg">
+        <div>
+            <h1 class="mt-3 mb-3 font-bold text-2xl tracking-wide text-center">All Pizza Sales </h1>
+            <canvas id="orderChart"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        var ctx = document.getElementById("orderChart").getContext("2d");
+        var orderChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: [<% pizzaData.forEach((pizza) => { %> "<%= pizza.name %>", <% }); %> ],
+            datasets: [
+                {
+                    label: "TOP SALING PIZZA",
+                    data: [
+          <% pizzaData.forEach((pizza) => { %> <%= pizza.count %>, <% }); %>
+        ],
+            backgroundColor: [<% pizzaData.forEach((pizza, index) => { %> "<%= `hsl(${index * 50}, 100%, 50%)` %>", <% }); %> ],
+      },
+    ],
+  },
+        options: {
+            aspectRatio: 1,
+  },
+});
+
+    </script>
+</div>
